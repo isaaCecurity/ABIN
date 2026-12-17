@@ -1,0 +1,42 @@
+# Data map and transfer register
+
+What ABIN holds, and for each table: why, the lawful basis, the zone, the country, how long it is kept, and who owns it. Every table in [schema.md](schema.md) maps to exactly one class and one zone. The law is in `.claude/skills/abin-engineering/rules/nigeria.md` and [../Research/notes/hosting-transfers.md](../Research/notes/hosting-transfers.md). Not legal advice.
+
+## Data classes
+| Class | What | Personal data? | Zone | Country |
+|---|---|---|---|---|
+| C1 Public | Public macro statistics, reference data, published aggregates | No | Public | Any (Phase 1: EU) |
+| C2 Partner aggregate | Supplier and lender submissions before disclosure control | No personal data by contract, but commercially confidential and possibly CBN payment data | Restricted | **Nigeria** |
+| C3 Personal | Sole-proprietor (BN) entity records, directors, consent records, KYB results | Yes (NDPA) | Personal | **Nigeria** |
+| C4 Control plane | Users, tenants, API keys (hashed), usage, audit log | Yes: names and emails of customer staff | Control | Phase 1: EU (see transfer register); move to Nigeria with C3 |
+
+## Tables
+| Table | Class | Phase | Purpose | Lawful basis (NDPA s.25) | Retention | Owner |
+|---|---|---|---|---|---|---|
+| `ref_geo`, `ref_geo_alias`, `ref_sector`, `ref_source`, `ref_licence` | C1 | 1 | Reference | n/a | Indefinite, versioned | Isaac |
+| raw snapshots of public sources | C1 | 1 | Reproducibility | n/a | Indefinite | Isaac |
+| `fact_macro_overlays` | C1 | 1 | Layer 2 | n/a | Indefinite | Isaac |
+| `fact_sector_lga_benchmarks` (published) | C1 | 2 | Layer 3 | n/a | Indefinite | Isaac |
+| `suppression_log` | C1 (internal) | 2 | Audit of disclosure control | n/a | Indefinite | Isaac |
+| supplier submissions (raw) | C2 | 2 | Input to benchmarks | Contract with supplier | Per agreement; default 24 months | Isaac |
+| lender default aggregates | C2 | 2 | Default index (R-01) | Contract with lender | Per agreement | Isaac |
+| `supplier_agreement` | C2 | 2 | Terms and licence of each feed | Contract | Life of contract + 6 years | Co-founder |
+| `dim_entity_anchor` (BN rows), `dim_brand`, `dim_location`, `link_entity_brand` | C3 | 3 | Layer 1 / KYB | Consent (consent token) or contract; to confirm with counsel | Until consent withdrawn or purpose ends | Isaac |
+| `consent_token` | C3 | 3 | Proof of consent | Legal obligation (s.26 proof) | Life of record + 6 years | Isaac |
+| `dsar_request` | C3 | 3 | Data-subject rights | Legal obligation | 6 years | Isaac |
+| `tenant`, `user`, `membership` | C4 | 1 | Accounts | Contract | Account life + 12 months | Isaac |
+| `api_key` (hash only) | C4 | 1 | Access | Contract | Until revoked + 12 months | Isaac |
+| `usage_event` | C4 | 1 | Quotas, billing, G2 evidence | Legitimate interest / contract | 24 months | Isaac |
+| `audit_log` | C4 | 1 | Security evidence | Legal obligation / legitimate interest | 6 years, append-only | Isaac |
+
+Retention periods are first proposals. Confirm them with counsel and record each change in [decisions.md](decisions.md).
+
+## Transfer register (NDPA ss.41–43; GAID art. 45)
+| Data | From → to | Basis | Since | Notes |
+|---|---|---|---|---|
+| C4 control-plane personal data (customer staff names and emails) | Nigeria → EU hosting (Phase 1) | To be decided: contract with the data subject (customer account) or consent at sign-up. **Ask counsel.** | Phase 1 launch | Small volume. Move to Nigeria when C3 starts. |
+| Identity provider (login) | Nigeria → provider's region | Same as above, plus a processor agreement (s.29) | Phase 1 launch | Record the vendor and region when D-11 is chosen |
+| C2, C3 | none, stays in Nigeria | n/a | n/a | D-13 |
+
+## Processors (written agreement each, NDPA s.29)
+Fill in as vendors are chosen: hosting (D-12/D-13), identity provider (D-11), email, error tracking, KYB vendor (Phase 3), payment provider (Phase 3).
