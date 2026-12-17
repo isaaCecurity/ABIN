@@ -36,7 +36,7 @@ The trust boundaries are:
 ## STRIDE by boundary
 | Boundary / element | Threat (STRIDE) | Control | Test that fails if removed | Status |
 |---|---|---|---|---|
-| B1 API | **S** stolen or guessed API key | Keys are 32+ random bytes and stored as Argon2id hashes; only a prefix is shown; rate limit per key and IP; revocation | Unit test: a key cannot be verified from the stored hash; brute-force test gets 429 | design |
+| B1 API | **S** stolen or guessed API key | Keys are 32 random bytes, stored as peppered HMAC-SHA-256 (D-25); only a prefix is shown; rate limit per key and IP; revocation | Unit test: a key cannot be verified from the stored hash; brute-force test gets 429 | design |
 | B1 API | **E/I** tenant A reads B's keys or saved queries (IDOR) | Tenant check on every record, server side | **Cross-tenant test (plan task 4.3)** | design |
 | B1 Web | **S/T** session theft, CSRF, XSS | OIDC with PKCE and MFA; Secure/HttpOnly/SameSite cookies; CSRF tokens; CSP | Header scan in CI; CSRF test | design |
 | B1 API | **D** abuse or scraping of all cells | Quotas per key and tenant; pagination caps | 429 test at quota | design |

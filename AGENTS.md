@@ -8,6 +8,7 @@ ABIN (African Business Identity Network) is a data layer for Nigerian businesses
 | The approved system plan (phases, architecture, task list with checks) | [Docs/Design/system-plan.md](Docs/Design/system-plan.md) |
 | Research behind the plan (law, licences, hosting, privacy, stack) | [Docs/Research/notes/](Docs/Research/notes/) |
 | Design documents (decisions, risks, licensing log, data map, threat model, schema) | [Docs/Design/](Docs/Design/) |
+| Detailed architecture (edge, app, data platform, security, reliability, observability, delivery, frontend and accessibility, hosting and scaling, code structure) | [Docs/Design/architecture/](Docs/Design/architecture/README.md) |
 | Engineering rules (local only, not in git) | `.claude/skills/abin-engineering/SKILL.md` |
 
 ## Rules that always apply

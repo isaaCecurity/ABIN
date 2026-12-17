@@ -74,4 +74,4 @@ Based on the SME Credit Playbook §3, with the corrections from [system-plan.md 
 - **`link_entity_brand`, `link_brand_location`, `link_entity_person`**: `match_probability` (from Splink) is kept separate from attribute `confidence`.
 
 ## Control plane (Postgres)
-`tenant`, `app_user` (with the IdP subject), `membership` (role: viewer, analyst, org_admin, abin_admin), `api_key` (id, tenant_id, prefix, argon2id_hash, scopes[], quota, created_at, revoked_at), `usage_event`, `audit_log` (append-only: the app role has INSERT and SELECT only), `saved_query` (tenant_id). Phase 2–3 add `supplier_agreement`, `consent_token` and `dsar_request`.
+`tenant`, `app_user` (with the IdP subject), `membership` (role: viewer, analyst, org_admin, abin_admin), `api_key` (id, tenant_id, prefix, hmac_sha256 (peppered, D-25), scopes[], quota, expires_at, last_used_at, created_at, revoked_at), `usage_event`, `audit_log` (append-only: the app role has INSERT and SELECT only), `saved_query` (tenant_id). Phase 2–3 add `supplier_agreement`, `consent_token` and `dsar_request`.

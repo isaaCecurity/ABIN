@@ -16,6 +16,8 @@ Research notes (17 Dec 2026, six tracks, with sources) are in [Docs/Research/not
 
 ---
 
+> **Detailed architecture:** [architecture/](architecture/README.md) (2026-12-17) expands §3 and §5. Where they differ, the architecture folder and [decisions.md](decisions.md) win.
+
 ## 1. What ABIN is, in one paragraph
 ABIN is a standardized, queryable layer of data about Nigerian businesses, modelled on BigQuery for its distribution and on Enigma for its data model. It joins three layers:
 1. **Entity**: who exists, from the CAC register.
@@ -152,7 +154,7 @@ Each task is one or more small PRs. "Check" is what proves it is done (skill rul
 ### Week 5–9: access, API and workbench
 | # | Task | Check |
 |---|---|---|
-| 4.1 | Control plane in Postgres: tenant, user, membership, api_key (Argon2id hash, prefix shown), usage_event, audit_log (append-only, with no UPDATE or DELETE grants). | Migration tests; the app's database role is checked to have no UPDATE or DELETE on `audit_log`. |
+| 4.1 | Control plane in Postgres: tenant, user, membership, api_key (peppered HMAC-SHA-256 per D-25, prefix shown), usage_event, audit_log (append-only, with no UPDATE or DELETE grants). | Migration tests; the app's database role is checked to have no UPDATE or DELETE on `audit_log`. |
 | 4.2 | Login through the identity provider (OIDC code flow with PKCE, MFA required), sessions per `rules/app-design.md`, invite-only sign-up. | The ASVS L2 items for 6, 7 and 10 are ticked in the PR; a test confirms an uninvited email cannot sign up. |
 | 4.3 | API v1: `/geo`, `/sectors`, `/overlays`, `/benchmarks`, `/sources`, with attribution in every response, pagination, rate limit and quota per key, and an audit entry on every call. | **Test: tenant A's key cannot list or use tenant B's keys or saved queries** (seen failing first); a 429 is returned at the quota. |
 | 4.4 | Workbench: a schema/geo tree with licence tags and as_of; KPI cards with a confidence and lineage badge; a citation footer on every view; CSV export (formula-escaped); Python and R snippets; API key page. | Manual walk-through with one design partner; the export test confirms `=cmd` cells are escaped. |

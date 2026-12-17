@@ -36,7 +36,10 @@ Retention periods are first proposals. Confirm them with counsel and record each
 |---|---|---|---|---|
 | C4 control-plane personal data (customer staff names and emails) | Nigeria → EU hosting (Phase 1) | To be decided: contract with the data subject (customer account) or consent at sign-up. **Ask counsel.** | Phase 1 launch | Small volume. Move to Nigeria when C3 starts. |
 | Identity provider (login) | Nigeria → provider's region | Same as above, plus a processor agreement (s.29) | Phase 1 launch | Record the vendor and region when D-11 is chosen |
+| Edge traffic (IP addresses, request contents incl. C4) | Nigeria → Cloudflare (global edge; TLS terminated at the edge) | Same as C4 above, plus Cloudflare's DPA (s.29) | Phase 1 launch | D-21. **Partner data never routed through Cloudflare.** |
+| Logs, metrics, traces (IP addresses, user IDs) from the public zone | Nigeria → Grafana Cloud region | Legitimate interest (security, operations) + DPA. **Ask counsel.** | Phase 1 launch | D-30. Restricted-zone logs stay in Nigeria. |
+| Error reports (may include user IDs, request paths) | Nigeria → Sentry region | Same as logs | Phase 1 launch | Scrub request bodies and headers in the SDK config |
 | C2, C3 | none, stays in Nigeria | n/a | n/a | D-13 |
 
 ## Processors (written agreement each, NDPA s.29)
-Fill in as vendors are chosen: hosting (D-12/D-13), identity provider (D-11), email, error tracking, KYB vendor (Phase 3), payment provider (Phase 3).
+Fill in as vendors are chosen: hosting (D-34/D-13), Cloudflare (D-21), identity provider (D-11), secrets manager (D-27), Grafana Cloud and Sentry (D-30), transactional email, second-provider backup storage (D-33), KYB vendor (Phase 3), payment provider (Phase 3).
