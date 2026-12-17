@@ -14,7 +14,7 @@ Based on the SME Credit Playbook §3, with the corrections from [system-plan.md 
 **`ref_geo`**: one row per geographic unit.
 | Column | Type | Notes |
 |---|---|---|
-| pcode | TEXT PK | OCHA COD-AB P-code. **Confirm the format from the file (task 2.1).** |
+| pcode | TEXT PK | OCHA COD-AB P-code in the current format: `NGA`, `NGA.001`, `NGA.001.001` (checked from the 8 Dec 2026 release). The old format (`NG001001`) goes in `ref_geo_alias`. |
 | abin_geo_code | TEXT UNIQUE | Readable code, e.g. `NG-FC-AMAC` |
 | level | TEXT | `country`, `zone`, `state`, `lga`, `ward`, `cluster` |
 | parent_pcode | TEXT FK | Zone rows are ABIN-owned. Clusters belong to an LGA. |
@@ -23,7 +23,7 @@ Based on the SME Credit Playbook §3, with the corrections from [system-plan.md 
 | valid_from / valid_to | DATE | Boundary versions |
 | source_id | TEXT FK | `ocha_cod_ab` or `abin` (for zones and clusters) |
 
-**`ref_geo_alias`**: `(source_id, source_code, source_name) → pcode`. One row per spelling or code used by each source (INEC, NPC, CBN, NBS). An unresolved name fails the build.
+**`ref_geo_alias`**: `(source_id, source_code, source_name) → pcode`. One row per spelling or code used by each source (INEC, NPC, CBN, NBS), plus the old OCHA format (`OCHA_LEGACY`: `NG001`, `NG001001`), which most third-party datasets still use. Its rows come from COD-AB's own `adm*_srcid` columns. An unresolved name or code fails the build.
 
 **`ref_sector`**: `code` PK (e.g. `AGR`, `AGR-02`), `parent_code`, `level` (`sector` or `subsector`), `name`, `isic_rev4[]`, `mcc[]` (Phase 2). There are 12 sectors and 45 sub-sectors, as named in the playbook. No ISIC code maps to two sub-sectors.
 
@@ -74,4 +74,4 @@ Based on the SME Credit Playbook §3, with the corrections from [system-plan.md 
 - **`link_entity_brand`, `link_brand_location`, `link_entity_person`**: `match_probability` (from Splink) is kept separate from attribute `confidence`.
 
 ## Control plane (Postgres)
-`tenant`, `app_user` (with the IdP subject), `membership` (role: viewer, analyst, org_admin, abin_admin), `api_key` (id, tenant_id, prefix, hmac_sha256 (peppered, D-25), scopes[], quota, expires_at, last_used_at, created_at, revoked_at), `usage_event`, `audit_log` (append-only: the app role has INSERT and SELECT only), `saved_query` (tenant_id). Phase 2–3 add `supplier_agreement`, `consent_token` and `dsar_request`.
+`tenant` (with `use_type`: `research` | `commercial`, D-37; and `plan`: `free` | `design_partner` | `paid`, D-35), `app_user` (with the IdP subject), `terms_acceptance` (user_id, document, version, accepted_at; task 4.8), `membership` (role: viewer, analyst, org_admin, abin_admin), `api_key` (id, tenant_id, prefix, hmac_sha256 (peppered, D-25), scopes[], quota, expires_at, last_used_at, created_at, revoked_at), `usage_event`, `audit_log` (append-only: the app role has INSERT and SELECT only), `saved_query` (tenant_id). Phase 2–3 add `supplier_agreement`, `consent_token` and `dsar_request`.

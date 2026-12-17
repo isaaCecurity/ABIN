@@ -9,7 +9,8 @@ Architecture starts from numbers: what the system does, how often, and how much.
 | API lookup: overlays or benchmarks for one LGA × sector | Lender's system, often during a loan application | Hundreds → about 50,000 a day | Read | Fast (p95 < 300 ms), always available during business hours |
 | SQL console query | Analyst | Tens → hundreds a day | Read (heavy) | Sandboxed; may be slow (seconds); must never hurt API latency |
 | Export (CSV or Parquet) | Analyst | Tens a day | Read (big) | Streamed; large ones run as a background job |
-| Sign-in, manage keys, invite users | Org admins | Few a day | Write (small) | Correct and audited |
+| Self-service sign-up (D-35) | Any analyst | Tens a day at launch; bursts after any publicity | Write (small) | Bot-checked, rate-limited per IP, audited |
+| Sign-in, manage keys, invite users | Users and org admins | Tens → hundreds a day | Write (small) | Correct and audited |
 | Usage metering | Every API call | Same as API calls | Write (tiny, many) | Must not slow requests: **buffered and batch-inserted** |
 | Ingest + transform + publish | Worker | Weekly (macro) → daily (Phase 2 partner data) | Write (batch) | Correct, reproducible, checked before anyone sees it |
 | Supplier upload (Phase 2) | Payment processors | Daily or monthly files | Write (batch, Nigeria) | Validated, isolated, never exposed raw |
@@ -32,14 +33,15 @@ Architecture starts from numbers: what the system does, how often, and how much.
 ## 1.3 Traffic targets (what we design and test for)
 | Stage | Tenants / users | Average API rate | Peak we design for | Measure by |
 |---|---|---|---|---|
-| Phase 1 (private preview) | 3–10 / ≤ 50 | < 1 request/s | **20 req/s** | `usage_event` in month 1 |
-| Phase 2 | 10–30 / ≤ 300 | ~1 req/s | **50 req/s** | monthly |
-| Phase 3 (open access) | 100–300 / ≤ 3,000 | ~5–10 req/s (≈ 0.5–1M/day) | **200 req/s** | monthly |
+| Phase 1 (open preview, D-35) | 3–10 lender tenants + 100–1,000 free analyst accounts | ~1 request/s | **50 req/s** | `usage_event` in month 1 |
+| Phase 2 | 10–30 lender tenants + up to ~3,000 free accounts | ~1–2 req/s | **50 req/s** | monthly |
+| Phase 3 (paid tiers) | 100–300 / ≤ 3,000 paid users, plus free accounts | ~5–10 req/s (≈ 0.5–1M/day) | **200 req/s** | monthly |
 | Phase 4 | 1,000+ | tens/s | **1,000 req/s**, by adding instances (horizontal) | quarterly |
 
 **How the numbers come out:**
 - **Peak:** about 10× the average, because traffic bunches into Nigerian business hours (08:00–18:00 WAT).
 - **Average:** 50 lenders × 1,000 applications a day × 1 lookup is about 0.6 req/s. We use 10× that again for safety.
+- **Free accounts (D-35):** analysts browse and query rather than call the API from loan systems, so they add workbench and console load more than API load. Their total is bounded by the free tier's daily cap (plan task 4.7), not by how many sign up, so a burst of sign-ups can't push the host past its peak. The Phase 1 peak was raised from 20 to 50 req/s to cover browsing bursts after publicity.
 - **One instance:** a single FastAPI process with 2 to 4 workers serving from an in-memory cache can handle hundreds of simple lookups per second. **This is our assumption. It is verified by load testing (§1.6), not taken on faith.**
 
 ## 1.4 Latency budget (p95, a user in Lagos)
@@ -61,6 +63,6 @@ Architecture starts from numbers: what the system does, how often, and how much.
 5. **Only the control plane is a classic database.** Postgres handles accounts, keys and audit, a small, write-light workload. A single managed instance with a standby is enough well into Phase 3.
 
 ## 1.6 How we verify these numbers
-- **Load test** (k6 or Locust) against staging before the design-partner launch and before each new stage. Scenario: 80% benchmark lookups, 10% overlays, 5% workbench pages, 5% exports. Ramp to the stage's peak × 2. Pass if p95 stays under 300 ms at the origin and the error rate stays under 0.1%.
+- **Load test** (k6 or Locust) against staging before the public launch and before each new stage. Scenario: 60% benchmark lookups, 10% overlays, 20% workbench pages, 5% SQL console queries, 5% exports (more browsing and console than before, because of free analyst accounts). Ramp to the stage's peak × 2. Pass if p95 stays under 300 ms at the origin and the error rate stays under 0.1%.
 - **Synthetic latency check** from a Lagos location every 5 minutes (an uptime service with an African probe; if none is available, a small VM in Lagos).
 - **Review this file** whenever measured traffic passes 50% of the current stage's peak.

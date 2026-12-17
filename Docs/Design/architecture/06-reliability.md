@@ -14,7 +14,7 @@ An **SLO** is the target we promise ourselves. The **error budget** is how much 
 | Data correctness | 0 releases published that fail release checks | same | Release gate log |
 | Restore | Monthly restore drill passes | same | Drill record |
 
-**Why 99.5% first:** one host (Stage A) can't honestly promise 99.9%. A host failure plus a rebuild takes about 1 hour. Design partners in a private preview accept that, and we tell them in writing. Reaching 99.9% needs Stage B (two hosts, database standby). See [10](10-hosting-and-scaling.md).
+**Why 99.5% first:** one host (Stage A) can't honestly promise 99.9%. A host failure plus a rebuild takes about 1 hour. Phase 1 is a public preview (D-35): design partners accept that in writing, free users get no availability promise (the terms say so), and a status page tells everyone when we're down. Reaching 99.9% needs Stage B (two hosts, database standby). See [10](10-hosting-and-scaling.md).
 
 ## 6.2 Failure modes: what breaks, what users see, what we do
 | Failure | User impact | Mitigation built in | Recovery |

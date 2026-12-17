@@ -98,7 +98,7 @@ This applies `rules/security.md`, `rules/identity-secrets.md`, `rules/app-design
 | Errors | Generic messages plus a `request_id`. Details are logged only on the server. |
 | Files (Phase 2 uploads) | Size caps, a content check (not just the extension), generated names, a virus scan, and storage outside any web root |
 | Outbound | Host allowlist, no redirects, timeouts (SSRF protection) |
-| Business logic | Quotas, idempotency keys, invite expiry, and a second person approving any change to disclosure parameters |
+| Business logic | Quotas, the free tier's daily cap (D-35), idempotency keys, invite expiry, and a second person approving any change to disclosure parameters |
 
 ## 5.9 Security testing
 | Test | When | Gate |
@@ -109,7 +109,7 @@ This applies `rules/security.md`, `rules/identity-secrets.md`, `rules/app-design
 | Dependency and image scan | Every PR, plus nightly | Critical with a fix available fails |
 | DAST: OWASP ZAP baseline scan against staging | Weekly, and before each release | High-severity findings fail the release |
 | Outside port scan and header scan of production | Weekly | Anything unexpected opens an incident ticket |
-| External penetration test | Before Phase 3 open access, then yearly | Findings tracked to closure |
+| External penetration test | Before the first partner data arrives (Phase 2), then yearly. Phase 1 goes public (D-35) with the DAST, port and header scans above instead, because Phase 1 holds only public data and the budget can't cover a paid test. | Findings tracked to closure |
 
 **Fix targets:** known-exploited or critical internet-facing issues within 48 h, high within 7 days, medium within 30 days, low at the next planned work. Each gets an owner and date, or a written decision not to fix.
 

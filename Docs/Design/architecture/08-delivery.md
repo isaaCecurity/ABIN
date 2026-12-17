@@ -59,7 +59,7 @@ Rules applied: `rules/delivery.md` and `rules/review.md`. The central rule: **th
 |---|---|---|---|---|
 | `local` | Developer laptop, `docker compose` | Fixture snapshots, synthetic benchmarks, a mock IdP | Developer | Build and test |
 | `staging` | Its own small host, its own cloud project and secrets, `staging.app.<domain>` | Real public data, synthetic partner data | **Behind Cloudflare Access** (team only) | Rehearse deploys, migrations, load tests, DAST |
-| `production` | Stage A host(s) | Real | Customers (invite-only in Phase 1) | Serve |
+| `production` | Stage A host(s) | Real | Customers and free analyst accounts (open sign-up from Phase 1, D-35) | Serve |
 
 - Differences between environments live in **configuration**, never in branches.
 - Destroying staging can't touch production: separate state, secrets, cloud project and cost ceiling.

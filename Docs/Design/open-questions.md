@@ -22,11 +22,13 @@ Questions that block or shape the plan, as of 2026-12-17. Answer in the **Answer
 ## A. The biggest gaps
 **Gap 1: Phase 1 has almost no state- or LGA-level data.** World Bank data (the only GREEN source) is almost all national. State and LGA figures sit with NBS and CBN, which are AMBER until we have written permission. The `EXPERIMENTAL_PUBLIC` default index faces the same problem.
 
+*Update 2026-12-17:* partly closed. Openly licensed state and LGA context exists: population, poverty, rainfall, buildings, prices (Q3). Business activity by state (state GDP, credit, MSME counts) still needs NBS and CBN permission (Q1), so Q1 is now the most important open question for Phase 1's value.
+
 | # | Question | Who | Answer | Status |
 |---|---|---|---|---|
 | 1 | Have the permission requests to NBS, CBN and CAC been sent? If not, who sends them, and by when? | Co-founder | | open |
 | 2 | Does anyone on the team have a relationship at NBS, CBN or SMEDAN that could speed this up? It must not involve the founder who is a public servant (R-08). | Co-founder | | open |
-| 3 | Research other state- or LGA-level sources with usable licences (HDX subnational, DHS, GRID3 counts, state open-data portals)? | Check | | open |
+| 3 | Research other state- or LGA-level sources with usable licences (HDX subnational, DHS, GRID3 counts, state open-data portals)? | Check | Found GREEN state/LGA sources for population, poverty, rainfall, vegetation, buildings and market prices. DHS is no-derivatives; Meta wealth and GDL HDI are non-commercial. No usable source for business activity by state. See [subnational-sources.md](../Research/notes/subnational-sources.md); plan task 2.8 (Claude, 2026-12-17). | answered |
 | 4 | Until permission arrives, may Phase 1 show NBS and CBN figures as **links with citation only**, not as republished data? | Co-founder | | open |
 | 5 | Please share the co-founder's new strategy document (mentioned in the 17 Dec voice note). | Co-founder | | open |
 
@@ -91,7 +93,7 @@ The six call questions are in the [voice-note analysis](../Research/cofounder-vo
 |---|---|---|---|---|
 | 35 | Prices for every vendor in [architecture/10](architecture/10-hosting-and-scaling.md) | Check | | open |
 | 36 | Measured latency from Lagos to Frankfurt and to London | Check (needs an account) | | open |
-| 37 | OCHA P-code format; latest GRID3 licences | Check | | open |
+| 37 | OCHA P-code format; latest GRID3 licences | Check | P-codes are `NGA.001.001` in the 8 Dec 2026 release, with the old `NG001001` kept in `adm*_srcid`; 37 states and 774 LGAs confirmed; wards cover only 3 states ([geography-codes.md](../Research/notes/geography-codes.md) addendum). GRID3 wards v4.0 licence still not found (Claude, 2026-12-17). | answered (GRID3 part open) |
 | 38 | The CBN payment-data localisation circular itself (we read only the FAQ) | Check | | open |
 | 39 | Full text of the Credit Reporting Act 2017 and the Cybercrimes (Amendment) Act 2024 (we read summaries) | Check | | open |
 | 40 | Shortlist for the identity provider (D-11) and secrets manager (D-27): price, DPA, data region, accessible login page | Check | | open |

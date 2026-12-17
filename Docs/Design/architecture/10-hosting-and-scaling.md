@@ -2,7 +2,7 @@
 
 The rule we follow: **grow in small stages, each designed, priced and approved before it exists** (delivery rule). We don't build Stage C infrastructure in Phase 1. We do write code that won't need rewriting when we move up: stateless servers, state off-host, infrastructure as code, containers, S3-compatible storage. **All prices are estimates from Dec 2026, unverified; check the provider's page before buying.**
 
-## 10.1 Stage A: Phase 1 private preview (budget $50–300/month)
+## 10.1 Stage A: Phase 1 open preview (budget $50–300/month)
 **Provider:** a budget cloud with managed Postgres, S3-compatible object storage, firewalls, an OpenTofu provider and an EU region. **Recommendation: DigitalOcean**. It is simpler for a small team than AWS, Azure or GCP, and unlike Hetzner it has managed Postgres. **Region:** Frankfurt or London, whichever **measures** lower latency from Lagos during setup. Record the choice as D-12.
 
 ```
@@ -31,15 +31,15 @@ staging host (1 vCPU / 2 GB) — same shape, smaller, behind Cloudflare Access
 | Domain(s) | ~$2 |
 | **Total** | **≈ $65–85/month** |
 
-**What Stage A can't do:** survive the loss of the host without about 1 h of downtime, or promise 99.9%. That's accepted for a private preview (see [06 §6.1](06-reliability.md)) and written into the design-partner agreements.
+**What Stage A can't do:** survive the loss of the host without about 1 h of downtime, or promise 99.9%. That's accepted for a public preview (see [06 §6.1](06-reliability.md)), written into the design-partner agreements, and stated in the free terms.
 
-**Sizing check:** with 2 vCPUs and 4 GB, the published release (< 200 MB) sits in the page cache, two web containers use about 300–500 MB each, the SQL console is capped at 512 MB, and the worker gets about 1 GB during dbt builds. A load test at 2× the stage's peak (40 req/s) confirms it ([01 §1.6](01-workload-and-capacity.md)).
+**Sizing check:** with 2 vCPUs and 4 GB, the published release (< 200 MB) sits in the page cache, two web containers use about 300–500 MB each, the SQL console is capped at 512 MB, and the worker gets about 1 GB during dbt builds. A load test at 2× the stage's peak (100 req/s, after open sign-up raised the peak to 50 req/s) confirms it ([01 §1.6](01-workload-and-capacity.md)). If it doesn't pass, the first fix is a lower free-tier daily cap, not a bigger host; the second is moving to the 4 vCPU / 8 GB size (about $25 a month more).
 
 ## 10.2 Stage B: high availability (when any trigger fires)
 **Triggers:**
 - A paying customer needs 99.9%.
 - Sustained CPU above 60%, or p95 above SLO at peak, after cache tuning.
-- Phase 3 open access is approaching.
+- Phase 3 paid tiers are approaching, or free-tier traffic regularly reaches its daily cap.
 
 **Changes:**
 - **2+ production hosts in different provider failure domains**, each a copy of the Stage A host's web part. The **worker runs on one host only**, with a lock (one active scheduler).

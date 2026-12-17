@@ -8,7 +8,7 @@ What ABIN holds, and for each table: why, the lawful basis, the zone, the countr
 | C1 Public | Public macro statistics, reference data, published aggregates | No | Public | Any (Phase 1: EU) |
 | C2 Partner aggregate | Supplier and lender submissions before disclosure control | No personal data by contract, but commercially confidential and possibly CBN payment data | Restricted | **Nigeria** |
 | C3 Personal | Sole-proprietor (BN) entity records, directors, consent records, KYB results | Yes (NDPA) | Personal | **Nigeria** |
-| C4 Control plane | Users, tenants, API keys (hashed), usage, audit log | Yes: names and emails of customer staff | Control | Phase 1: EU (see transfer register); move to Nigeria with C3 |
+| C4 Control plane | Users, tenants, API keys (hashed), usage, audit log, terms acceptances | Yes: names and emails of everyone who signs up (open sign-up, D-35) | Control | Phase 1: EU (see transfer register); move to Nigeria with C3 |
 
 ## Tables
 | Table | Class | Phase | Purpose | Lawful basis (NDPA s.25) | Retention | Owner |
@@ -24,7 +24,8 @@ What ABIN holds, and for each table: why, the lawful basis, the zone, the countr
 | `dim_entity_anchor` (BN rows), `dim_brand`, `dim_location`, `link_entity_brand` | C3 | 3 | Layer 1 / KYB | Consent (consent token) or contract; to confirm with counsel | Until consent withdrawn or purpose ends | Isaac |
 | `consent_token` | C3 | 3 | Proof of consent | Legal obligation (s.26 proof) | Life of record + 6 years | Isaac |
 | `dsar_request` | C3 | 3 | Data-subject rights | Legal obligation | 6 years | Isaac |
-| `tenant`, `user`, `membership` | C4 | 1 | Accounts | Contract | Account life + 12 months | Isaac |
+| `tenant`, `user`, `membership` | C4 | 1 | Accounts | Contract (terms accepted at sign-up) | Account life + 12 months; free accounts unused for 24 months are deleted after an email warning | Isaac |
+| `terms_acceptance` | C4 | 1 | Proof that each user accepted the terms, privacy policy and acceptable-use policy (task 4.8) | Contract / legal obligation | Account life + 6 years | Isaac |
 | `api_key` (hash only) | C4 | 1 | Access | Contract | Until revoked + 12 months | Isaac |
 | `usage_event` | C4 | 1 | Quotas, billing, G2 evidence | Legitimate interest / contract | 24 months | Isaac |
 | `audit_log` | C4 | 1 | Security evidence | Legal obligation / legitimate interest | 6 years, append-only | Isaac |
@@ -34,7 +35,8 @@ Retention periods are first proposals. Confirm them with counsel and record each
 ## Transfer register (NDPA ss.41–43; GAID art. 45)
 | Data | From → to | Basis | Since | Notes |
 |---|---|---|---|---|
-| C4 control-plane personal data (customer staff names and emails) | Nigeria → EU hosting (Phase 1) | To be decided: contract with the data subject (customer account) or consent at sign-up. **Ask counsel.** | Phase 1 launch | Small volume. Move to Nigeria when C3 starts. |
+| C4 control-plane personal data (names and emails of everyone who signs up) | Nigeria → EU hosting (Phase 1) | Proposed: contract with the data subject, through the terms accepted at sign-up (D-35). **Ask counsel before public launch.** | Phase 1 launch | Open sign-up (D-35) means anyone, possibly thousands of people, not a few lender staff. Move to Nigeria when C3 starts. |
+| Sign-up and verification emails (email addresses) | Nigeria → transactional email provider's region | Same as C4 above, plus a processor agreement (s.29) | Phase 1 launch | Record the vendor and region when chosen |
 | Identity provider (login) | Nigeria → provider's region | Same as above, plus a processor agreement (s.29) | Phase 1 launch | Record the vendor and region when D-11 is chosen |
 | Edge traffic (IP addresses, request contents incl. C4) | Nigeria → Cloudflare (global edge; TLS terminated at the edge) | Same as C4 above, plus Cloudflare's DPA (s.29) | Phase 1 launch | D-21. **Partner data never routed through Cloudflare.** |
 | Logs, metrics, traces (IP addresses, user IDs) from the public zone | Nigeria → Grafana Cloud region | Legitimate interest (security, operations) + DPA. **Ask counsel.** | Phase 1 launch | D-30. Restricted-zone logs stay in Nigeria. |

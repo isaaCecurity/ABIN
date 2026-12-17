@@ -31,7 +31,7 @@ _Last updated: 2026-12-17. Update this section, and the Status column in §7, in
 
 | Phase | Status | Exit gate |
 |---|---|---|
-| 1 Open preview | in progress: 1 of 32 tasks done (§7) | G2 not met |
+| 1 Open preview | in progress: 1 of 33 tasks done (§7) | G2 not met |
 | 2 Credibility and first supply | not started (designed) | G3 not met |
 | 3 Paid tiers and KYB | not started (designed) | G4 not met |
 | 4 Marketplace and expansion | not started (outline only) | — |
@@ -42,17 +42,18 @@ _Last updated: 2026-12-17. Update this section, and the Status column in §7, in
 | Approve [decisions.md](decisions.md) and [risks.md](risks.md) (task 0.2) and review [architecture/](architecture/README.md) | Isaac | in review |
 | Run the checks for tasks 0.3–0.6 | Claude | check pending |
 | Settle who Phase 1 is for ([C1](open-questions.md)) | Co-founder | done: open to any analyst (D-35) |
-| Update the design for open sign-up (D-35): [threat-model.md](threat-model.md), user volume in the [data-map.md](data-map.md) transfer register, capacity in [architecture/01](architecture/01-workload-and-capacity.md), and the private-preview wording in [06](architecture/06-reliability.md), [08](architecture/08-delivery.md) and [10](architecture/10-hosting-and-scaling.md) | Claude | not started |
+| Update the design for open sign-up (D-35): [threat-model.md](threat-model.md), user volume in the [data-map.md](data-map.md) transfer register, capacity in [architecture/01](architecture/01-workload-and-capacity.md), and the private-preview wording in [06](architecture/06-reliability.md), [08](architecture/08-delivery.md) and [10](architecture/10-hosting-and-scaling.md) | Claude | in review: written 2026-12-17, waiting for Isaac |
 | Read the co-founder's new strategy document into the plan ([Q5](open-questions.md)) | Co-founder, then Claude | open |
 | Domain, repo visibility, payment card, security keys, Docker ([Q26–30](open-questions.md)) | Isaac | open |
-| Find state- and LGA-level sources with usable licences: Gap 1 ([Q3](open-questions.md)) | Claude | not started |
+| Find state- and LGA-level sources with usable licences: Gap 1 ([Q3](open-questions.md)) | Claude | done: [research](../Research/notes/subnational-sources.md); new task 2.8. Business activity by state is still missing (needs NBS/CBN, Q1). |
+| Check the OCHA P-code format ([Q37](open-questions.md)) | Claude | done: `NGA.001.001`, with the old `NG001001` as an alias |
 | Merge `docs/system-plan` into `main` | Isaac | not started |
 
 **Gate before Phase 1 goes public:** terms of service, privacy policy and acceptable-use policy drafted and checked by a lawyer ([Q24](open-questions.md)); task 4.8. Status: not started.
 
 **Waiting on the co-founder:** instant sign-up or a waitlist (C1), whether a supplier's own share may show (C2), whether provider data is meant to arrive in Phase 1 (C2), and whether business lookup is in scope (C5).
 
-**Next up:** the co-founder replies to the follow-ups. Meanwhile Claude researches Q3 and Q37 and updates the design for D-35.
+**Next up:** Isaac reviews the design updates and the new task 2.8; the co-founder replies to the follow-ups and sends permission requests to NBS and CBN (Q1), which are now the only way to get business activity by state. Claude runs the checks for tasks 0.3–0.6.
 
 ---
 
@@ -177,13 +178,14 @@ Each task is one or more small PRs. "Check" is what proves it is done (skill rul
 ### Week 2–4: reference data and first ingest
 | # | Task | Check | Status |
 |---|---|---|---|
-| 2.1 | Geography: ingest OCHA COD-AB Nigeria (admin 0–3), **confirm the P-code format from the file**, build `ref_geo`, the ABIN codes, the zone table and ISO state codes. | Exactly 37 state-level units and 774 LGAs; every LGA has one parent state; the test fails if the count changes. | not started |
-| 2.2 | Geo alias tables for the World Bank (national), CBN state names and NBS state names. | Every state name in each source resolves; unresolved names fail the build. | not started |
+| 2.1 | Geography: ingest OCHA COD-AB Nigeria (admin 0–2; admin3 covers only 3 states), build `ref_geo` keyed on the current P-code format (`NGA.001.001`, checked 2026-12-17), the ABIN codes, the zone table and ISO state codes. | Exactly 37 state-level units and 774 LGAs; every LGA has one parent state; the test fails if the count changes. | not started |
+| 2.2 | Geo alias tables: the old OCHA codes (`NG001001`, from COD-AB's `adm*_srcid`), the World Bank (national), CBN state names and NBS state names. | Every state name and code in each source resolves, including every old-format code in the rainfall and MPI files; unresolved ones fail the build. | not started |
 | 2.3 | Sector taxonomy v0: 12 sectors and 45 sub-sectors with an ISIC Rev.4 crosswalk (MCC crosswalk stubbed for Phase 2). | Every sub-sector maps to at least one ISIC code; no ISIC code maps to two sub-sectors. | not started |
 | 2.4 | Ingest framework: an adapter interface, raw snapshots (`raw/<source>/<date>/` with a manifest and sha256), and the licence gate. | **Test: an adapter for a source with no GREEN row raises and writes nothing** (seen failing first). | not started |
 | 2.5 | World Bank WDI adapter (Indicators API): Nigeria business-environment, finance and macro indicators. | The snapshot is reproducible: a re-run for the same date gives the same hash or flags the change. | not started |
 | 2.6 | dbt staging → int → `pub_macro_overlays`, with tests, attribution text from `ref_licence`. | `dbt build` passes; every `pub_` row has non-null attribution and licence. | not started |
 | 2.7 | Confidence scoring v0 (authority × recency, plus agreement when there are 2+ sources) with stored components. | Unit tests on the formula; the score is between 0 and 1. | not started |
+| 2.8 | State and LGA overlays (closes most of Gap 1; [research](../Research/notes/subnational-sources.md)): adapters for OPHI MPI (states), CHIRPS rainfall (states and LGAs), COD-PS population (states) and WorldPop v3.0 (LGAs). One adapter per PR, each with its licensing-log row. | Each lands in `pub_macro_overlays` with attribution; 37 states present for each state series; the WorldPop adapter refuses any version other than v3.0. | not started |
 
 ### Week 4–6: disclosure control and benchmark structure (ready for Phase 2)
 | # | Task | Check | Status |
@@ -229,4 +231,4 @@ Each task is one or more small PRs. "Check" is what proves it is done (skill rul
 - A design partner signs in with MFA, explores the overlays, exports a CSV with attribution, and calls the API with their key. A second tenant cannot see their keys.
 - A stranger signs up, accepts the terms, gets free-tier quotas, and is stopped at them.
 - Licensing log: every live dataset is GREEN or has permission on file.
-- **Not verified by this plan:** legal points (credit reporting, NDPC registration, IMF and Comtrade commercial terms, the CAC partner programme), Nigerian hosting prices, the exact OCHA P-code format, and the latest GRID3 licences. All are tracked in `risks.md`.
+- **Not verified by this plan:** legal points (credit reporting, NDPC registration, IMF and Comtrade commercial terms, the CAC partner programme), Nigerian hosting prices, and the latest GRID3 ward licence. (The OCHA P-code format was checked on 2026-12-17.) All are tracked in `risks.md`.

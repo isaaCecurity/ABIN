@@ -24,6 +24,16 @@ OCHA's COD-AB for Nigeria covers admin levels 0 to 3 (country, 37 states incl. F
 - The exact HDX "Dataset date", the caveats text and the admin3 (ward) feature count could not be read, because HDX returned 403 for every request.
 - I could not confirm whether admin3 in COD-AB comes from GRID3/eHealth wards.
 
+### Addendum, 17 Dec 2026 (later the same day): verified from the file
+HDX was reachable through its API this time. Read from `package_show?id=cod-ab-nga` and from the downloaded `nga_admin_boundaries.xlsx` (sha256 `b9cdea7781c0dc91e98f6a7927d2014632bffef7dae43802e3adeb8c6631634c`, resource last modified 8 Dec 2026):
+- **Licence:** CC BY-IGO, set by OCHA (FISS) on HDX. Sources: OSGOF, eHealth Africa, UNCS. Dataset date range 2019-04-17 to 2025-10-30; `valid_from` 2019-04-17, version 1.
+- **The P-code format has changed.** The current release uses **`NGA`, `NGA.001`, `NGA.001.001`** (ISO3 plus dot-separated, zero-padded numbers). The old format (`NG001`, `NG001001`) is kept in the `adm1_srcid` and `adm2_srcid` columns. The capitals sheet still carries a third, older form (`NG01`, `NG0102`). The inference above (`NG001001` = Aba North) was right for the old format: `NGA.001.001` = `NG001001` = Aba North.
+- **Counts confirmed:** 37 admin1 units (FCT is `NGA.015`, "Federal Capital Territory") and 774 admin2 units, all distinct.
+- **Admin3 (wards) covers only three states:** 714 wards in Borno (310), Adamawa (226) and Yobe (178). The other 709 admin3 rows just repeat their LGA. **COD-AB is not a national ward source.** For wards elsewhere we'd need GRID3 (CC BY-SA) or the INEC list.
+- **Duplicate LGA names confirmed:** Obi, Nasarawa, Bassa, Ifelodun, Irepodun and Surulere each appear in two states. Never key on the name.
+- **Caveats from HDX:** Bakassi (`NG009005`) has no population in COD-PS (counted under Akpabuyo). Two Borno wards (Sagir, Wurge) aren't demarcated.
+- **Consequence:** key `ref_geo` on the current `NGA.001.001` format and put the old `NG001001` in `ref_geo_alias`, because most third-party datasets still use it ([subnational-sources.md](subnational-sources.md)).
+
 ## Q2. GRID3 Nigeria: LGA and ward boundaries, settlements, health facilities, POIs; licence
 
 ### Takeaway
