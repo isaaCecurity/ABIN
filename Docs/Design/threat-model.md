@@ -69,7 +69,7 @@ The trust boundaries are:
 
 ## Accepted risks (on purpose, with reason)
 - **AR-1.** Phase 1 control-plane data (customer staff emails) is hosted in the EU. The volume is small, and the basis is recorded in the [data-map.md](data-map.md) transfer register. Revisit when the personal zone starts.
-- **AR-2.** Phase 1 has no WAF or CDN, only rate limits and quotas. The attack surface is small and it is invite-only. Revisit at open access (Phase 3).
+- **AR-2.** Phase 1 has no WAF or CDN, only rate limits and quotas. The attack surface is small and it is invite-only. Revisit at open access (Phase 3). **Out of date:** Phase 1 sign-up is now open (D-35) and Cloudflare sits in front (D-21). This model must be re-reviewed (see the plan's progress tracker).
 
 ## What would change this model
 Adding free SQL over anything other than suppressed published tables; adding any personal or partner data; opening sign-up to the public; adding new vendors; changing hosting.

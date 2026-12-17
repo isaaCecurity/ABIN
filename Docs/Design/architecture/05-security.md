@@ -24,7 +24,8 @@ This applies `rules/security.md`, `rules/identity-secrets.md`, `rules/app-design
   - Passwords (where used) must be at least 15 characters, or 8 with MFA. They are checked against breached-password lists, with no composition rules and no forced rotation (NIST 800-63B-4).
   - Login throttling is handled by the IdP.
 - **We key accounts on the IdP's `sub`, never on email.** We verify the ID token's signature, `iss`, `aud`, `exp` and `nonce`, and we reject `alg=none`.
-- **Invites only** in Phases 1–2. An org admin invites users by email; the invite is single-use, expires after 72 h, and is bound to that email.
+- **Self-service sign-up from Phase 1** (D-35, which replaces "invites only in Phases 1–2"): verified email, a bot check, a sign-up rate limit per IP, and the terms accepted at sign-up. Each new user gets their own `research` tenant on the free tier (D-37). Instant sign-up or a waitlist is still open (C1).
+- **Invites** still add users to an existing org (lenders' teams). An org admin invites users by email; the invite is single-use, expires after 72 h, and is bound to that email.
 - **Leavers:** an org admin removes the user. We then delete their sessions and revoke any API keys they created, unless another org admin keeps them.
 
 ## 5.3 Workforce identity (ABIN staff and machines)

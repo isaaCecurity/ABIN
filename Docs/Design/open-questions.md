@@ -13,7 +13,9 @@ Questions that block or shape the plan, as of 2026-12-17. Answer in the **Answer
 ## When each question blocks us
 | Before… | Questions |
 |---|---|
-| Any code is written | 5, 26–30, and the Phase 1 audience question from the [voice-note analysis](../Research/cofounder-voice-note-2026-12-17.md) |
+| Any code is written | 5, 26–30 |
+| Sign-up is built (task 4.2) | C1 follow-up: instant sign-up or a waitlist |
+| Phase 1 goes public | 24 (terms of service and privacy policy) |
 | Phase 1 has real value for lenders | 1–4, 8, 10, 12 |
 | Any partner data arrives | 15–25 |
 
@@ -32,12 +34,12 @@ The six call questions are in the [voice-note analysis](../Research/cofounder-vo
 
 | # | Question | Who | Answer | Status |
 |---|---|---|---|---|
-| C1 | Is Phase 1 open to any analyst (public sign-up or waitlist), or invite-only for lenders? Is it SME-focused or broad? | Co-founder | | open |
-| C2 | Will suppliers agree to their own share showing in published figures? This is the Moniepoint/OPay concentration problem. | Co-founder | | open |
-| C3 | Do we name data sources, or describe them only as "N licensed payment providers"? | Co-founder | | open |
-| C4 | Do provider agreements cover lenders' **commercial** use, not only research? | Co-founder / Lawyer | | open |
-| C5 | Is looking up one specific business (KYB) in scope, and from which phase? | Co-founder | | open |
-| C6 | Should users be able to ask questions in plain English (an AI query assistant)? If so, from which phase? | Co-founder | | open |
+| C1 | Is Phase 1 open to any analyst (public sign-up or waitlist), or invite-only for lenders? Is it SME-focused or broad? | Co-founder | Open to any analyst, to get enough feedback (co-founder, 2026-12-17). → D-35. **Still open:** instant sign-up or a waitlist we approve in batches? SME-focused or broad? | answered (follow-up asked) |
+| C2 | Will suppliers agree to their own share showing in published figures? This is the Moniepoint/OPay concentration problem. | Co-founder | Reply: integrating private data holders is part of the starting phase, and possible long term with negotiation, provided it doesn't breach the NDPA 2023 (co-founder, 2026-12-17). **Not yet answered:** whether a supplier's own share may show (that's a business-confidentiality question, not an NDPA one). Also asked: does "starting phase" mean provider data arrives in Phase 1? If so, Nigerian hosting and a lawyer's opinion come first (D-13). | asked again |
+| C3 | Do we name data sources, or describe them only as "N licensed payment providers"? | Co-founder | Name them, for the confidence score (co-founder, 2026-12-17). → D-36, with payment providers named only where their agreement allows it. | answered |
+| C4 | Do provider agreements cover lenders' **commercial** use, not only research? | Co-founder / Lawyer | Lenders pay for data they use commercially (co-founder, 2026-12-17). → D-37. **Still open:** supplier agreements must also grant us the right to sell to lenders for commercial use. That goes into supplier talks and the lawyer's brief. | partly answered |
+| C5 | Is looking up one specific business (KYB) in scope, and from which phase? | Co-founder | Co-founder asked for more detail (2026-12-17); explanation sent. | asked |
+| C6 | Should users be able to ask questions in plain English (an AI query assistant)? If so, from which phase? | Co-founder | English → SQL → result is wanted, but first find out why tools like BigQuery keep SQL (co-founder, 2026-12-17). Comparison sent. → D-38 (proposed): decide after the SQL console ships. | answered in principle |
 
 ## B. Customers and product
 | # | Question | Who | Answer | Status |

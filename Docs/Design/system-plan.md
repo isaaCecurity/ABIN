@@ -27,13 +27,13 @@ _Last updated: 2026-12-17. Update this section, and the Status column in §7, in
 - `blocked`: says what it is waiting on.
 - `not started`
 
-**Where we are:** Phase 1, Week 0–1. The design documents are written but not yet approved. No code yet.
+**Where we are:** Phase 1, Week 0–1. The design documents are written but not yet approved. No code yet. The co-founder answered the six call questions on 2026-12-17 (D-35 to D-38): Phase 1 is now open to any analyst.
 
 | Phase | Status | Exit gate |
 |---|---|---|
-| 1 Private preview | in progress: 1 of 30 tasks done (§7) | G2 not met |
+| 1 Open preview | in progress: 1 of 32 tasks done (§7) | G2 not met |
 | 2 Credibility and first supply | not started (designed) | G3 not met |
-| 3 Open access and KYB | not started (designed) | G4 not met |
+| 3 Paid tiers and KYB | not started (designed) | G4 not met |
 | 4 Marketplace and expansion | not started (outline only) | — |
 
 **Gate before any code (Week 1–2 cannot start until these are done):**
@@ -41,13 +41,18 @@ _Last updated: 2026-12-17. Update this section, and the Status column in §7, in
 |---|---|---|
 | Approve [decisions.md](decisions.md) and [risks.md](risks.md) (task 0.2) and review [architecture/](architecture/README.md) | Isaac | in review |
 | Run the checks for tasks 0.3–0.6 | Claude | check pending |
-| Settle who Phase 1 is for: invite-only lenders or open to analysts ([C1](open-questions.md)) | Co-founder | open |
+| Settle who Phase 1 is for ([C1](open-questions.md)) | Co-founder | done: open to any analyst (D-35) |
+| Update the design for open sign-up (D-35): [threat-model.md](threat-model.md), user volume in the [data-map.md](data-map.md) transfer register, capacity in [architecture/01](architecture/01-workload-and-capacity.md), and the private-preview wording in [06](architecture/06-reliability.md), [08](architecture/08-delivery.md) and [10](architecture/10-hosting-and-scaling.md) | Claude | not started |
 | Read the co-founder's new strategy document into the plan ([Q5](open-questions.md)) | Co-founder, then Claude | open |
 | Domain, repo visibility, payment card, security keys, Docker ([Q26–30](open-questions.md)) | Isaac | open |
 | Find state- and LGA-level sources with usable licences: Gap 1 ([Q3](open-questions.md)) | Claude | not started |
 | Merge `docs/system-plan` into `main` | Isaac | not started |
 
-**Next up:** the call with the co-founder (six questions in the [voice-note analysis](../Research/cofounder-voice-note-2026-12-17.md)); Claude researches Q3 and Q37 in the meantime.
+**Gate before Phase 1 goes public:** terms of service, privacy policy and acceptable-use policy drafted and checked by a lawyer ([Q24](open-questions.md)); task 4.8. Status: not started.
+
+**Waiting on the co-founder:** instant sign-up or a waitlist (C1), whether a supplier's own share may show (C2), whether provider data is meant to arrive in Phase 1 (C2), and whether business lookup is in scope (C5).
+
+**Next up:** the co-founder replies to the follow-ups. Meanwhile Claude researches Q3 and Q37 and updates the design for D-35.
 
 ---
 
@@ -144,9 +149,9 @@ Lenders use it to check that an SME is real and to compare it with peers in the 
 ## 6. Phases: system scope by phase
 | Phase | Product | System additions | Exit gate (v3, adjusted) |
 |---|---|---|---|
-| **1 Private preview** (now, about 12 weeks) | **Sector Risk Sandbox**: 36+FCT macro overlays and a Nigeria Business Environment Snapshot, used by lenders who are design partners | Everything in §7 | G2: 2+ GREEN datasets live; invited users returning within 30 days; query logs show which fields matter; 3 lender LOIs (playbook) |
+| **1 Open preview** (now, about 14 weeks) | **Sector Risk Sandbox**: 36+FCT macro overlays and a Nigeria Business Environment Snapshot. Open to any analyst on a capped free tier (D-35); lenders join as design partners | Everything in §7 | G2: 2+ GREEN datasets live; signed-up users returning within 30 days; query logs show which fields matter; 3 lender LOIs (playbook) |
 | **2 Credibility and first supply** | LGA×sector merchant benchmarks from **3+ suppliers**; "State of African Business Data" report | Nigerian hosting for the restricted zone; supplier submission portal or SFTP with schema validation; full disclosure control; supplier agreements; the lawyer's opinion on the default index; DPIA (data protection impact assessment); NDPC registration check | G3: at least one supplier piloting (need 3 for publication); 3 LOIs; report out |
-| **3 Open access and KYB** | Free tier with caps; paid tiers; KYB lookup for one entity | Metering and billing (through a payment provider, not card data); consent tokens; CAC lookups through a contracted KYB vendor; entity graph with Splink; personal zone; data-subject rights workflow (access, correction, erasure); Python client and Sheets connector | G4: first paid pilot; free-tier cost per user under the cap |
+| **3 Paid tiers and KYB** | Paid commercial tiers (D-37; the free tier starts in Phase 1); KYB lookup for one entity, if in scope (C5) | Metering and billing (through a payment provider, not card data); consent tokens; CAC lookups through a contracted KYB vendor; entity graph with Splink; personal zone; data-subject rights workflow (access, correction, erasure); Python client and Sheets connector | G4: first paid pilot; free-tier cost per user under the cap |
 | **4 Marketplace and expansion** | Supplier listings with revenue share; government data; agriculture | Listing model (Analytics Hub pattern: subscriber views, no-export flags, usage by subscriber); revenue-share ledger (append-only, decimal); per-country settings (consent text, retention, location, breach clock) for the next country | Reviewed then |
 
 ## 7. Phase 1 build: tasks, each with its check
@@ -190,11 +195,13 @@ Each task is one or more small PRs. "Check" is what proves it is done (skill rul
 | # | Task | Check | Status |
 |---|---|---|---|
 | 4.1 | Control plane in Postgres: tenant, user, membership, api_key (peppered HMAC-SHA-256 per D-25, prefix shown), usage_event, audit_log (append-only, with no UPDATE or DELETE grants). | Migration tests; the app's database role is checked to have no UPDATE or DELETE on `audit_log`. | not started |
-| 4.2 | Login through the identity provider (OIDC code flow with PKCE, MFA required), sessions per `rules/app-design.md`, invite-only sign-up. | The ASVS L2 items for 6, 7 and 10 are ticked in the PR; a test confirms an uninvited email cannot sign up. | not started |
+| 4.2 | Login through the identity provider (OIDC code flow with PKCE, MFA required), sessions per `rules/app-design.md`. Self-service sign-up (D-35): verified email, bot check, sign-up rate limit per IP; each new user gets a `research` tenant (D-37). Instant or waitlist: C1 follow-up. | The ASVS L2 items for 6, 7 and 10 are ticked in the PR; tests confirm that an unverified email cannot create an API key and that a scripted sign-up without the bot check fails. | blocked: C1 follow-up |
 | 4.3 | API v1: `/geo`, `/sectors`, `/overlays`, `/benchmarks`, `/sources`, with attribution in every response, pagination, rate limit and quota per key, and an audit entry on every call. | **Test: tenant A's key cannot list or use tenant B's keys or saved queries** (seen failing first); a 429 is returned at the quota. | not started |
 | 4.4 | Workbench: a schema/geo tree with licence tags and as_of; KPI cards with a confidence and lineage badge; a citation footer on every view; CSV export (formula-escaped); Python and R snippets; API key page. | Manual walk-through with one design partner; the export test confirms `=cmd` cells are escaped. | not started |
 | 4.5 | SQL console in its own container: read-only on `published.duckdb`, lockdown settings, 10 s timeout, 10k row cap, queries logged. | **Test: queries against `raw`, `read_csv('/etc/passwd')` and `INSTALL httpfs` all fail**; a long query is stopped at the timeout. | not started |
 | 4.6 | Security headers, CSRF, CORS allowlist, no-store on private responses (`rules/web-api.md`). | A header scan in CI. | not started |
+| 4.7 | Free tier (D-35, R-09): default quotas for each new account (API calls, SQL console queries, export rows), a total daily cap across all free accounts, and the cost alarm. A tenant's use type (`research` or `commercial`) decides which datasets it can reach (D-37). | A new account gets a 429 at its quota; once the daily cap is reached, free accounts are refused but paid and design-partner tenants are not; a `research`-only dataset is refused to a `commercial` tenant. | not started |
+| 4.8 | Terms of service, privacy policy and acceptable-use policy (no scraping, no attempts to re-identify anyone) shown at sign-up. The version each user accepted is stored. The text comes from the co-founder and a lawyer (Q24). | Sign-up cannot finish without accepting the current version; a new version prompts existing users to accept it again. | blocked: Q24 |
 
 ### Week 8–12: deploy and run
 | # | Task | Check | Status |
@@ -220,5 +227,6 @@ Each task is one or more small PRs. "Check" is what proves it is done (skill rul
 - Restore drill done and timed.
 - An outside port scan and a header scan are clean.
 - A design partner signs in with MFA, explores the overlays, exports a CSV with attribution, and calls the API with their key. A second tenant cannot see their keys.
+- A stranger signs up, accepts the terms, gets free-tier quotas, and is stopped at them.
 - Licensing log: every live dataset is GREEN or has permission on file.
 - **Not verified by this plan:** legal points (credit reporting, NDPC registration, IMF and Comtrade commercial terms, the CAC partner programme), Nigerian hosting prices, the exact OCHA P-code format, and the latest GRID3 licences. All are tracked in `risks.md`.
