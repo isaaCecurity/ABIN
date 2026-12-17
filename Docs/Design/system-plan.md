@@ -12,7 +12,42 @@ Decisions so far (Isaac, 2026-12-17):
 - **Hosting:** research decided it (below).
 - **Scope:** architecture for every phase, with Phase 1 in full detail.
 
-Research notes (17 Dec 2026, six tracks, with sources) are in [Docs/Research/notes/](../Research/notes/). They cover credit-reporting law, geography codes, data-source terms, hosting and data location, disclosure control, and architecture and stack. Step 0.1 moves them into `Docs/Research/notes/`. None of it is legal advice.
+Research notes (17 Dec 2026, six tracks, with sources) are in [Docs/Research/notes/](../Research/notes/). They cover credit-reporting law, geography codes, data-source terms, hosting and data location, disclosure control, and architecture and stack. None of it is legal advice.
+
+---
+
+## Progress tracker
+_Last updated: 2026-12-17. Update this section, and the Status column in §7, in the same PR as the work it records._
+
+**Status words:**
+- `done`: the task's check has passed.
+- `in review`: written, waiting for Isaac's approval.
+- `check pending`: written, but its check hasn't been run yet.
+- `in progress`
+- `blocked`: says what it is waiting on.
+- `not started`
+
+**Where we are:** Phase 1, Week 0–1. The design documents are written but not yet approved. No code yet.
+
+| Phase | Status | Exit gate |
+|---|---|---|
+| 1 Private preview | in progress: 1 of 30 tasks done (§7) | G2 not met |
+| 2 Credibility and first supply | not started (designed) | G3 not met |
+| 3 Open access and KYB | not started (designed) | G4 not met |
+| 4 Marketplace and expansion | not started (outline only) | — |
+
+**Gate before any code (Week 1–2 cannot start until these are done):**
+| Item | Owner | Status |
+|---|---|---|
+| Approve [decisions.md](decisions.md) and [risks.md](risks.md) (task 0.2) and review [architecture/](architecture/README.md) | Isaac | in review |
+| Run the checks for tasks 0.3–0.6 | Claude | check pending |
+| Settle who Phase 1 is for: invite-only lenders or open to analysts ([C1](open-questions.md)) | Co-founder | open |
+| Read the co-founder's new strategy document into the plan ([Q5](open-questions.md)) | Co-founder, then Claude | open |
+| Domain, repo visibility, payment card, security keys, Docker ([Q26–30](open-questions.md)) | Isaac | open |
+| Find state- and LGA-level sources with usable licences: Gap 1 ([Q3](open-questions.md)) | Claude | not started |
+| Merge `docs/system-plan` into `main` | Isaac | not started |
+
+**Next up:** the call with the co-founder (six questions in the [voice-note analysis](../Research/cofounder-voice-note-2026-12-17.md)); Claude researches Q3 and Q37 in the meantime.
 
 ---
 
@@ -115,67 +150,69 @@ Lenders use it to check that an SME is real and to compare it with peers in the 
 | **4 Marketplace and expansion** | Supplier listings with revenue share; government data; agriculture | Listing model (Analytics Hub pattern: subscriber views, no-export flags, usage by subscriber); revenue-share ledger (append-only, decimal); per-country settings (consent text, retention, location, breach clock) for the next country | Reviewed then |
 
 ## 7. Phase 1 build: tasks, each with its check
-Each task is one or more small PRs. "Check" is what proves it is done (skill rule 5). Weeks are estimates for Isaac plus Claude.
+Each task is one or more small PRs. "Check" is what proves it is done (skill rule 5), and a task is `done` only once its check passes. Status words are defined in the [progress tracker](#progress-tracker). Weeks are estimates for Isaac plus Claude.
 
 ### Week 0–1: foundations (docs first, in `Docs/Design/`)
-| # | Task | Check |
-|---|---|---|
-| 0.1 | Move the research notes into `Docs/Research/notes/`. Add `AGENTS.md` and `CLAUDE.md` pointers (the repo's routing file). | The files exist and the links resolve. |
-| 0.2 | `decisions.md`: ADRs for §5. `risks.md`: a register (risk, likelihood, impact, treatment, owner, review date) with §2's legal items, the founder's public-servant status, free-tier cost, and supplier count below 3. | Isaac reads and approves both PRs. |
-| 0.3 | `licensing-log.md`: one row per source from §2 with status. | Every source in the schema has a row; no source without one. |
-| 0.4 | `data-map.md`: data classes (public, partner-aggregate, personal, control-plane) × lawful basis × zone × country × retention × owner. Also the transfer register. | Every table in §4 maps to exactly one class and zone. |
-| 0.5 | `threat-model.md`: STRIDE over §3. Assets: API keys, published data, future restricted zone, SQL console. Includes the tracker attack. | Every data class has at least one threat and one control; accepted risks are written down. |
-| 0.6 | `schema.md` (§4) and `disclosure-control.md` (rules and parameters; keep the parameters themselves out of public docs). | Reviewed against the disclosure research notes. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 0.1 | Move the research notes into `Docs/Research/notes/`. Add `AGENTS.md` and `CLAUDE.md` pointers (the repo's routing file). | The files exist and the links resolve. | done |
+| 0.2 | `decisions.md`: ADRs for §5. `risks.md`: a register (risk, likelihood, impact, treatment, owner, review date) with §2's legal items, the founder's public-servant status, free-tier cost, and supplier count below 3. | Isaac reads and approves both PRs. | in review |
+| 0.3 | `licensing-log.md`: one row per source from §2 with status. | Every source in the schema has a row; no source without one. | check pending |
+| 0.4 | `data-map.md`: data classes (public, partner-aggregate, personal, control-plane) × lawful basis × zone × country × retention × owner. Also the transfer register. | Every table in §4 maps to exactly one class and zone. | check pending |
+| 0.5 | `threat-model.md`: STRIDE over §3. Assets: API keys, published data, future restricted zone, SQL console. Includes the tracker attack. | Every data class has at least one threat and one control; accepted risks are written down. | check pending |
+| 0.6 | `schema.md` (§4) and `disclosure-control.md` (rules and parameters; keep the parameters themselves out of public docs). | Reviewed against the disclosure research notes. | check pending |
 
 ### Week 1–2: repo and delivery
-| # | Task | Check |
-|---|---|---|
-| 1.1 | Monorepo layout: `ingest/`, `transform/` (dbt), `disclosure/`, `api/`, `web/`, `infra/`, `tests/`, `Docs/`. Python project with uv or pip-tools, lockfile, ruff, mypy, pytest. | `pytest` and the lint step run green in CI on an empty skeleton. |
-| 1.2 | CI per `rules/delivery.md`: tests, lint, dependency audit, secret scan, actions pinned to SHAs, branch protection on `main`, one human review. | A test PR with a planted fake secret fails CI. |
-| 1.3 | Secrets manager plus `.env.example`; no secrets in the repo. | Secret scan is clean, and the app fails closed when a secret is missing. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 1.1 | Monorepo layout: `ingest/`, `transform/` (dbt), `disclosure/`, `api/`, `web/`, `infra/`, `tests/`, `Docs/`. Python project with uv or pip-tools, lockfile, ruff, mypy, pytest. | `pytest` and the lint step run green in CI on an empty skeleton. | not started |
+| 1.2 | CI per `rules/delivery.md`: tests, lint, dependency audit, secret scan, actions pinned to SHAs, branch protection on `main`, one human review. | A test PR with a planted fake secret fails CI. | not started |
+| 1.3 | Secrets manager plus `.env.example`; no secrets in the repo. | Secret scan is clean, and the app fails closed when a secret is missing. | not started |
 
 ### Week 2–4: reference data and first ingest
-| # | Task | Check |
-|---|---|---|
-| 2.1 | Geography: ingest OCHA COD-AB Nigeria (admin 0–3), **confirm the P-code format from the file**, build `ref_geo`, the ABIN codes, the zone table and ISO state codes. | Exactly 37 state-level units and 774 LGAs; every LGA has one parent state; the test fails if the count changes. |
-| 2.2 | Geo alias tables for the World Bank (national), CBN state names and NBS state names. | Every state name in each source resolves; unresolved names fail the build. |
-| 2.3 | Sector taxonomy v0: 12 sectors and 45 sub-sectors with an ISIC Rev.4 crosswalk (MCC crosswalk stubbed for Phase 2). | Every sub-sector maps to at least one ISIC code; no ISIC code maps to two sub-sectors. |
-| 2.4 | Ingest framework: an adapter interface, raw snapshots (`raw/<source>/<date>/` with a manifest and sha256), and the licence gate. | **Test: an adapter for a source with no GREEN row raises and writes nothing** (seen failing first). |
-| 2.5 | World Bank WDI adapter (Indicators API): Nigeria business-environment, finance and macro indicators. | The snapshot is reproducible: a re-run for the same date gives the same hash or flags the change. |
-| 2.6 | dbt staging → int → `pub_macro_overlays`, with tests, attribution text from `ref_licence`. | `dbt build` passes; every `pub_` row has non-null attribution and licence. |
-| 2.7 | Confidence scoring v0 (authority × recency, plus agreement when there are 2+ sources) with stored components. | Unit tests on the formula; the score is between 0 and 1. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 2.1 | Geography: ingest OCHA COD-AB Nigeria (admin 0–3), **confirm the P-code format from the file**, build `ref_geo`, the ABIN codes, the zone table and ISO state codes. | Exactly 37 state-level units and 774 LGAs; every LGA has one parent state; the test fails if the count changes. | not started |
+| 2.2 | Geo alias tables for the World Bank (national), CBN state names and NBS state names. | Every state name in each source resolves; unresolved names fail the build. | not started |
+| 2.3 | Sector taxonomy v0: 12 sectors and 45 sub-sectors with an ISIC Rev.4 crosswalk (MCC crosswalk stubbed for Phase 2). | Every sub-sector maps to at least one ISIC code; no ISIC code maps to two sub-sectors. | not started |
+| 2.4 | Ingest framework: an adapter interface, raw snapshots (`raw/<source>/<date>/` with a manifest and sha256), and the licence gate. | **Test: an adapter for a source with no GREEN row raises and writes nothing** (seen failing first). | not started |
+| 2.5 | World Bank WDI adapter (Indicators API): Nigeria business-environment, finance and macro indicators. | The snapshot is reproducible: a re-run for the same date gives the same hash or flags the change. | not started |
+| 2.6 | dbt staging → int → `pub_macro_overlays`, with tests, attribution text from `ref_licence`. | `dbt build` passes; every `pub_` row has non-null attribution and licence. | not started |
+| 2.7 | Confidence scoring v0 (authority × recency, plus agreement when there are 2+ sources) with stored components. | Unit tests on the formula; the score is between 0 and 1. | not started |
 
 ### Week 4–6: disclosure control and benchmark structure (ready for Phase 2)
-| # | Task | Check |
-|---|---|---|
-| 3.1 | `disclosure/` module: count floor, p% rule, supplier dominance, quantiles from the nearest-values mean, rounding, secondary suppression LGA→state, frozen pattern per period, `suppression_log`. | Property tests on synthetic data: no published cell breaks any rule, and no suppressed LGA cell can be recovered as state total minus the other LGAs. |
-| 3.2 | `fact_sector_lga_benchmarks` model filled with **synthetic** supplier data only (clearly labelled). The default index comes from public CBN/NBS figures only, if permission allows; otherwise it is `LEGAL_UNCONFIRMED` and hidden. | The API never returns `LEGAL_UNCONFIRMED`, and a test proves it. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 3.1 | `disclosure/` module: count floor, p% rule, supplier dominance, quantiles from the nearest-values mean, rounding, secondary suppression LGA→state, frozen pattern per period, `suppression_log`. | Property tests on synthetic data: no published cell breaks any rule, and no suppressed LGA cell can be recovered as state total minus the other LGAs. | not started |
+| 3.2 | `fact_sector_lga_benchmarks` model filled with **synthetic** supplier data only (clearly labelled). The default index comes from public CBN/NBS figures only, if permission allows; otherwise it is `LEGAL_UNCONFIRMED` and hidden. | The API never returns `LEGAL_UNCONFIRMED`, and a test proves it. | not started |
 
 ### Week 5–9: access, API and workbench
-| # | Task | Check |
-|---|---|---|
-| 4.1 | Control plane in Postgres: tenant, user, membership, api_key (peppered HMAC-SHA-256 per D-25, prefix shown), usage_event, audit_log (append-only, with no UPDATE or DELETE grants). | Migration tests; the app's database role is checked to have no UPDATE or DELETE on `audit_log`. |
-| 4.2 | Login through the identity provider (OIDC code flow with PKCE, MFA required), sessions per `rules/app-design.md`, invite-only sign-up. | The ASVS L2 items for 6, 7 and 10 are ticked in the PR; a test confirms an uninvited email cannot sign up. |
-| 4.3 | API v1: `/geo`, `/sectors`, `/overlays`, `/benchmarks`, `/sources`, with attribution in every response, pagination, rate limit and quota per key, and an audit entry on every call. | **Test: tenant A's key cannot list or use tenant B's keys or saved queries** (seen failing first); a 429 is returned at the quota. |
-| 4.4 | Workbench: a schema/geo tree with licence tags and as_of; KPI cards with a confidence and lineage badge; a citation footer on every view; CSV export (formula-escaped); Python and R snippets; API key page. | Manual walk-through with one design partner; the export test confirms `=cmd` cells are escaped. |
-| 4.5 | SQL console in its own container: read-only on `published.duckdb`, lockdown settings, 10 s timeout, 10k row cap, queries logged. | **Test: queries against `raw`, `read_csv('/etc/passwd')` and `INSTALL httpfs` all fail**; a long query is stopped at the timeout. |
-| 4.6 | Security headers, CSRF, CORS allowlist, no-store on private responses (`rules/web-api.md`). | A header scan in CI. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 4.1 | Control plane in Postgres: tenant, user, membership, api_key (peppered HMAC-SHA-256 per D-25, prefix shown), usage_event, audit_log (append-only, with no UPDATE or DELETE grants). | Migration tests; the app's database role is checked to have no UPDATE or DELETE on `audit_log`. | not started |
+| 4.2 | Login through the identity provider (OIDC code flow with PKCE, MFA required), sessions per `rules/app-design.md`, invite-only sign-up. | The ASVS L2 items for 6, 7 and 10 are ticked in the PR; a test confirms an uninvited email cannot sign up. | not started |
+| 4.3 | API v1: `/geo`, `/sectors`, `/overlays`, `/benchmarks`, `/sources`, with attribution in every response, pagination, rate limit and quota per key, and an audit entry on every call. | **Test: tenant A's key cannot list or use tenant B's keys or saved queries** (seen failing first); a 429 is returned at the quota. | not started |
+| 4.4 | Workbench: a schema/geo tree with licence tags and as_of; KPI cards with a confidence and lineage badge; a citation footer on every view; CSV export (formula-escaped); Python and R snippets; API key page. | Manual walk-through with one design partner; the export test confirms `=cmd` cells are escaped. | not started |
+| 4.5 | SQL console in its own container: read-only on `published.duckdb`, lockdown settings, 10 s timeout, 10k row cap, queries logged. | **Test: queries against `raw`, `read_csv('/etc/passwd')` and `INSTALL httpfs` all fail**; a long query is stopped at the timeout. | not started |
+| 4.6 | Security headers, CSRF, CORS allowlist, no-store on private responses (`rules/web-api.md`). | A header scan in CI. | not started |
 
 ### Week 8–12: deploy and run
-| # | Task | Check |
-|---|---|---|
-| 5.1 | Infrastructure as code for Phase 1 hosting (EU budget cloud), TLS, firewall, SSH by key only or no public SSH. | `tofu plan` is clean from a fresh checkout; an outside port scan shows only 443. |
-| 5.2 | Staging and production environments; deploy only from a merged PR. | One change traced from commit to production. |
-| 5.3 | Backups of Postgres, raw snapshots and published files. | **A restore into a fresh environment works** and is timed (skill rule 6). |
-| 5.4 | Logging and alerts: failed logins, denied access, quota spikes, ingest failures, the cost alarm at budget. | Each alert is fired once on purpose. |
-| 5.5 | Weekly scheduled ingest refresh plus a freshness alert. | Missing one refresh triggers the alert. |
-| 5.6 | Onboard 3–5 design-partner lenders; capture query logs for G2. | Usage dashboard from `usage_event`. |
+| # | Task | Check | Status |
+|---|---|---|---|
+| 5.1 | Infrastructure as code for Phase 1 hosting (EU budget cloud), TLS, firewall, SSH by key only or no public SSH. | `tofu plan` is clean from a fresh checkout; an outside port scan shows only 443. | not started |
+| 5.2 | Staging and production environments; deploy only from a merged PR. | One change traced from commit to production. | not started |
+| 5.3 | Backups of Postgres, raw snapshots and published files. | **A restore into a fresh environment works** and is timed (skill rule 6). | not started |
+| 5.4 | Logging and alerts: failed logins, denied access, quota spikes, ingest failures, the cost alarm at budget. | Each alert is fired once on purpose. | not started |
+| 5.5 | Weekly scheduled ingest refresh plus a freshness alert. | Missing one refresh triggers the alert. | not started |
+| 5.6 | Onboard 3–5 design-partner lenders; capture query logs for G2. | Usage dashboard from `usage_event`. | not started |
 
 ### In parallel, not code (owner Isaac or a co-founder)
-- Written permission requests to NBS, CBN, CAC, IMF (copyright@imf.org) and UN Comtrade.
-- A lawyer's opinion on: the Credit Reporting Act and the default index; whether ABIN is an NDPC "major importance" controller; DPCO engagement; the founder's public-servant rules.
-- Quotes from 2–3 Nigerian hosting providers for Phase 2.
-- Supplier talks: the 3-supplier floor means Layer 3 benchmarks need three processors before anything is published.
+| Item | Tracked in | Status |
+|---|---|---|
+| Written permission requests to NBS, CBN, CAC, IMF (copyright@imf.org) and UN Comtrade. | [Q1](open-questions.md) | not started |
+| A lawyer's opinion on: the Credit Reporting Act and the default index; whether ABIN is an NDPC "major importance" controller; DPCO engagement; the founder's public-servant rules. | [Q22](open-questions.md), [legal brief](../Legal/legal-open-items.md) | not started |
+| Quotes from 2–3 Nigerian hosting providers for Phase 2. | — | not started |
+| Supplier talks: the 3-supplier floor means Layer 3 benchmarks need three processors before anything is published. | [Q15](open-questions.md) | unknown: ask the co-founder |
 
 ## 8. Verification (end of Phase 1)
 - `pytest` and `dbt build` pass in CI. The four security tests marked in bold above were each seen to fail before their fix.
